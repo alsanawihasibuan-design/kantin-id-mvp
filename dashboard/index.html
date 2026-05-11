@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - KANTIN.ID</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        appBg: '#2D2D2D', cardBg: '#3F3F3F',
+                        goldMain: '#B49B65', textMuted: '#A3A3A3',
+                        barColor: '#817558', greenTag: '#6B8E6B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black flex justify-center h-screen overflow-hidden text-white selection:bg-goldMain selection:text-white">
+
+    <div id="app-container" class="w-full h-full bg-appBg relative flex flex-col md:flex-row overflow-hidden">
+
+        <nav class="absolute bottom-0 left-0 w-full h-[80px] bg-appBg flex justify-around items-center px-6 z-40 border-t border-black/20 
+                    md:relative md:w-[10%] md:max-w-[64px] md:h-full md:flex-col md:justify-between md:py-6 md:border-t-0 md:border-r md:bg-[#222222] md:px-0 shrink-0">
+            
+            <div class="hidden md:flex justify-center w-full mb-8 cursor-pointer hover:text-goldMain transition">
+                <i class="ph ph-list text-3xl"></i>
+            </div>
+
+            <div class="flex w-full justify-around md:flex-col md:items-center md:gap-4 md:w-full">
+                <button onclick="navigateTo('menu')" class="nav-btn flex flex-col items-center justify-center w-16 md:w-full md:h-16 relative text-textMuted hover:text-white transition">
+                    <i class="ph-fill ph-fork-knife text-4xl mb-1 mt-1 md:m-0 md:text-3xl"></i>
+                </button>
+                <button class="nav-btn flex flex-col items-center justify-center w-16 relative text-white transition cursor-default md:w-full md:h-16 md:bg-goldMain">
+                    <div class="absolute -top-4 w-12 h-1 bg-goldMain rounded-full md:hidden"></div>
+                    <i class="ph-fill ph-chart-bar text-4xl mb-1 mt-1 md:m-0 md:text-3xl text-white"></i>
+                </button>
+                <button onclick="navigateTo('profile')" class="nav-btn flex flex-col items-center justify-center w-16 relative text-textMuted hover:text-white transition md:hidden">
+                    <i class="ph-fill ph-user text-4xl mb-1 mt-1"></i>
+                </button>
+            </div>
+
+            <div class="hidden md:flex flex-col items-center gap-6 w-full mt-auto">
+                <i class="ph ph-gear text-3xl text-textMuted hover:text-white transition cursor-pointer"></i>
+                <i class="ph-fill ph-bell text-3xl text-textMuted hover:text-white transition cursor-pointer"></i>
+                <div onclick="navigateTo('profile')" class="w-12 h-12 bg-white rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition mt-2">
+                    <i class="ph-fill ph-user text-3xl text-appBg mt-1"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-1 flex flex-col overflow-y-auto no-scrollbar 2xl:overflow-hidden relative">
+            
+            <header class="sticky top-0 z-50 bg-appBg px-6 md:px-8 pt-6 md:pt-8 pb-3 md:pb-6 border-b border-cardBg/50 md:border-none shrink-0">
+                <div class="flex justify-between items-center md:hidden">
+                    <button class="hover:text-goldMain transition"><i class="ph-fill ph-bell text-2xl"></i></button>
+                    <div class="text-2xl font-extrabold tracking-tight"><span>KANTIN.</span><span class="text-goldMain">ID</span></div>
+                    <button class="hover:text-goldMain transition"><i class="ph-fill ph-user-circle text-3xl"></i></button>
+                </div>
+                <div class="hidden md:block">
+                    <div class="text-4xl font-extrabold tracking-tight"><span>KANTIN.</span><span class="text-goldMain">ID</span></div>
+                </div>
+            </header>
+
+            <div class="px-6 md:px-8 flex-1 flex flex-col pt-2 md:pt-0 min-h-0">
+                
+                <div class="text-xs text-textMuted mb-2 md:hidden shrink-0">Dashboard</div>
+                
+                <h3 class="font-bold text-textMuted mb-3 tracking-wide text-sm md:mt-2 shrink-0">TODAY'S SUMMARY</h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6 shrink-0">
+                    <div class="bg-cardBg rounded-xl p-3 md:p-4 flex flex-col items-center justify-center h-20 md:h-24 border border-transparent hover:border-goldMain transition">
+                        <span class="text-[10px] md:text-[11px] font-bold mb-1 tracking-wider text-textMuted">REVENUE</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-goldMain">2.4M</span>
+                    </div>
+                    <div class="bg-cardBg rounded-xl p-3 md:p-4 flex flex-col items-center justify-center h-20 md:h-24 border border-transparent hover:border-goldMain transition">
+                        <span class="text-[10px] md:text-[11px] font-bold mb-1 tracking-wider text-textMuted">ORDER</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-goldMain">140</span>
+                    </div>
+                    <div class="bg-cardBg rounded-xl p-3 md:p-4 flex flex-col items-center justify-center h-20 md:h-24 border border-transparent hover:border-goldMain transition">
+                        <span class="text-[10px] md:text-[11px] font-bold mb-1 tracking-wider text-textMuted">DONE</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-goldMain">137</span>
+                    </div>
+                    <div class="bg-cardBg rounded-xl p-3 md:p-4 flex flex-col items-center justify-center h-20 md:h-24 border border-transparent hover:border-goldMain transition">
+                        <span class="text-[10px] md:text-[11px] font-bold mb-1 tracking-wider text-textMuted">PROCESS</span>
+                        <span class="text-xl md:text-2xl font-extrabold text-goldMain">3</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mb-3 shrink-0">
+                    <h3 class="font-bold text-textMuted tracking-wide text-sm">OVERVIEW</h3>
+                    <button class="bg-cardBg text-[10px] px-4 py-1.5 rounded-md text-textMuted font-bold hover:text-white transition">LAST WEEK</button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-10 gap-3 md:gap-4 flex-1 2xl:min-h-0 2xl:grid-rows-2 items-start 2xl:items-stretch relative pb-24 md:pb-10 2xl:pb-8">
+                    
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition flex flex-col h-full min-h-[300px] lg:h-[36vh] 2xl:h-auto order-2 lg:order-none lg:col-span-6 lg:col-start-1 lg:row-start-2 2xl:col-span-3 2xl:row-span-2 2xl:col-start-1 2xl:row-start-1">
+                        <h3 class="font-bold text-white tracking-wide text-sm mb-3 shrink-0">ACTIVE ORDER LIST</h3>
+                        
+                        <div class="overflow-x-auto 2xl:flex-1 2xl:overflow-y-auto no-scrollbar min-h-0">
+                            <table class="w-full text-xs text-left whitespace-nowrap relative">
+                                <thead class="lg:sticky lg:top-0 bg-cardBg z-10 shadow-sm relative">
+                                    <tr class="text-textMuted border-b border-gray-600">
+                                        <th class="font-medium pb-2 tracking-wide pr-2">ORDER ID</th>
+                                        <th class="font-medium pb-2 tracking-wide px-2 hidden sm:table-cell">NAME</th>
+                                        <th class="font-medium pb-2 tracking-wide text-center px-2 hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">ITEMS</th>
+                                        <th class="font-medium pb-2 tracking-wide text-center px-2 hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">TOTAL</th>
+                                        <th class="font-medium pb-2 tracking-wide text-center px-2">TIME</th>
+                                        <th class="font-medium pb-2 tracking-wide text-right pl-2">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="space-y-1">
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1234</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 1</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">2x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">32k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:34</td><td class="py-2.5 pl-2 text-right"><span class="bg-greenTag text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">READY</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1235</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 2</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">1x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">15k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:32</td><td class="py-2.5 pl-2 text-right"><span class="bg-[#5A5A5A] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">SERVED</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1236</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 3</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">3x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">54k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:30</td><td class="py-2.5 pl-2 text-right"><span class="bg-[#4A4A68] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">COOK</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1237</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 4</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">4x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">80k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:28</td><td class="py-2.5 pl-2 text-right"><span class="bg-[#735A33] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">PENDING</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1238</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">Uaer 5</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">1x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">21k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:25</td><td class="py-2.5 pl-2 text-right"><span class="bg-greenTag text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">READY</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1239</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 6</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">2x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">42k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:20</td><td class="py-2.5 pl-2 text-right"><span class="bg-[#4A4A68] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">COOK</span></td></tr>
+                                    <tr><td class="py-2.5 font-bold text-gray-200 pr-2 text-sm">#1240</td><td class="py-2.5 px-2 text-gray-300 uppercase hidden sm:table-cell max-w-[80px] truncate">User 7</td><td class="py-2.5 px-2 text-center text-textMuted hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">5x</td><td class="py-2.5 px-2 text-center font-bold text-goldMain hidden lg:table-cell 2xl:hidden min-[1600px]:table-cell">110k</td><td class="py-2.5 px-2 text-center font-medium text-textMuted">12:15</td><td class="py-2.5 pl-2 text-right"><span class="bg-[#735A33] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">PENDING</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition flex flex-col h-full min-h-[300px] lg:h-[36vh] 2xl:h-auto order-4 lg:order-none lg:col-span-4 lg:col-start-7 lg:row-start-2 2xl:col-span-2 2xl:row-span-2 2xl:col-start-4 2xl:row-start-1">
+                        <h3 class="font-bold text-white tracking-wide text-sm mb-3 shrink-0">STOCK</h3>
+                        
+                        <div class="overflow-x-auto 2xl:flex-1 2xl:overflow-y-auto no-scrollbar min-h-0">
+                            <table class="w-full text-xs text-left relative">
+                                <thead class="lg:sticky lg:top-0 bg-cardBg z-10 shadow-sm relative">
+                                    <tr class="text-textMuted border-b border-gray-600">
+                                        <th class="font-medium pb-2 tracking-wide w-1/2">NAME</th>
+                                        <th class="font-medium pb-2 tracking-wide text-center">REMAIN</th>
+                                        <th class="font-medium pb-2 tracking-wide text-right">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="space-y-1">
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 1 MENU 1</td><td class="py-2.5 text-center text-gray-300 font-bold">0</td><td class="py-2.5 text-right"><span class="bg-[#6B4242] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">EMPTY</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 2 MENU 4</td><td class="py-2.5 text-center text-gray-300 font-bold">0</td><td class="py-2.5 text-right"><span class="bg-[#6B4242] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">EMPTY</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 3 MENU 4</td><td class="py-2.5 text-center text-gray-300 font-bold">1</td><td class="py-2.5 text-right"><span class="bg-[#735A33] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">WARNING</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 4 MENU 2</td><td class="py-2.5 text-center text-gray-300 font-bold">4</td><td class="py-2.5 text-right"><span class="bg-[#735A33] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">WARNING</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 5 MENU 8</td><td class="py-2.5 text-center text-gray-300 font-bold">7</td><td class="py-2.5 text-right"><span class="bg-[#4D4D4D] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">CONSIDER</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 6 MENU 5</td><td class="py-2.5 text-center text-gray-300 font-bold">10</td><td class="py-2.5 text-right"><span class="bg-[#4D4D4D] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">CONSIDER</span></td></tr>
+                                    <tr><td class="py-2.5 text-gray-300">STOCK 7 MENU 2</td><td class="py-2.5 text-center text-gray-300 font-bold">13</td><td class="py-2.5 text-right"><span class="bg-[#4D4D4D] text-white text-[10px] font-bold py-1.5 w-20 inline-block text-center rounded-md shadow-sm">CONSIDER</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition relative flex flex-col h-full min-h-[250px] lg:h-[21vh] 2xl:h-auto order-1 lg:order-none lg:col-span-6 lg:col-start-1 lg:row-start-1 2xl:col-span-3 2xl:row-span-1 2xl:col-start-8 2xl:row-start-1">
+                        <h3 class="font-bold text-textMuted tracking-wide text-sm lg:text-xs 2xl:text-sm mb-2 md:mb-4 shrink-0">DAILY TRENDS</h3>
+                        <div class="flex-1 flex items-end justify-between relative min-h-0">
+                            <div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[9px] md:text-[10px] text-textMuted font-medium pr-2 pb-4 md:pb-5">
+                                <span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span>
+                            </div>
+                            <div class="w-full h-full flex justify-between items-end pl-6 md:pl-8 pb-1 gap-1.5 md:gap-2">
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 70%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 85%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 60%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 50%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 65%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 80%;"></div>
+                                <div class="w-full lg:w-10 2xl:w-14 bg-barColor rounded-t hover:opacity-80 transition" style="height: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between pl-6 md:pl-8 text-[8px] md:text-[9px] text-textMuted font-bold mt-1 shrink-0">
+                            <span class="w-full lg:w-10 2xl:w-14 text-center text-white">MON</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">TUE</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">WED</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">THU</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">FRI</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">SAT</span><span class="w-full lg:w-10 2xl:w-14 text-center text-white">SUN</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition flex flex-col h-full min-h-[250px] lg:h-[21vh] 2xl:h-auto order-3 lg:order-none lg:col-span-4 lg:col-start-7 lg:row-start-1 2xl:col-span-2 2xl:row-span-1 2xl:col-start-6 2xl:row-start-1">
+                        <h3 class="font-bold text-textMuted tracking-wide text-sm lg:text-xs 2xl:text-sm mb-2 md:mb-4 shrink-0">SALES DISTRIBUTION</h3>
+                        
+                        <div class="flex-1 flex items-center justify-around 2xl:justify-center min-h-0 relative">
+                            <div class="w-24 h-24 md:w-32 md:h-32 lg:w-28 lg:h-28 2xl:w-32 2xl:h-32 doughnut-chart relative shrink-0">
+                                <div class="doughnut-inner flex flex-col items-center justify-center">
+                                    <span class="text-[8px] md:text-[10px] font-bold text-textMuted tracking-wider">TOTAL</span>
+                                    <span class="text-xs md:text-sm font-extrabold text-goldMain">44.3M</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex 2xl:hidden min-[1600px]:flex flex-col justify-center text-[10px] md:text-xs space-y-1.5 md:space-y-2 lg:ml-2 2xl:ml-4">
+                                <div class="flex justify-between items-center gap-2 md:gap-4"><span class="text-textMuted flex items-center gap-1.5"><div class="w-2 md:w-2.5 h-2 md:h-2.5 rounded-sm bg-goldMain"></div>FOOD</span><span class="font-bold">35%</span></div>
+                                <div class="flex justify-between items-center gap-2 md:gap-4"><span class="text-textMuted flex items-center gap-1.5"><div class="w-2 md:w-2.5 h-2 md:h-2.5 rounded-sm bg-gray-500"></div>DRINK</span><span class="font-bold">45%</span></div>
+                                <div class="flex justify-between items-center gap-2 md:gap-4"><span class="text-textMuted flex items-center gap-1.5"><div class="w-2 md:w-2.5 h-2 md:h-2.5 rounded-sm bg-gray-600"></div>SNACK</span><span class="font-bold">15%</span></div>
+                                <div class="flex justify-between items-center gap-2 md:gap-4"><span class="text-textMuted flex items-center gap-1.5"><div class="w-2 md:w-2.5 h-2 md:h-2.5 rounded-sm bg-gray-700"></div>OTHER</span><span class="font-bold">5%</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition flex flex-col h-full min-h-[250px] lg:h-[40vh] 2xl:h-auto order-6 lg:order-none lg:col-span-6 lg:col-start-1 lg:row-start-3 2xl:col-span-3 2xl:row-span-1 2xl:col-start-8 2xl:row-start-2">
+                        <div class="flex justify-between items-center mb-3 md:mb-4 border-b border-gray-600 pb-2 md:pb-3 shrink-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold text-white tracking-wide text-sm">FEEDBACK</span>
+                                <span class="text-[9px] text-greenTag font-bold animate-pulse flex items-center gap-1"><div class="w-1.5 h-1.5 rounded-full bg-greenTag"></div> Live</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <i class="ph-fill ph-star text-goldMain text-sm"></i>
+                                <span class="text-sm font-bold text-white">4.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 flex flex-col justify-between overflow-hidden 2xl:justify-start 2xl:space-y-3 2xl:overflow-y-auto no-scrollbar min-h-0 pr-1">
+                            
+                            <div class="p-3 bg-inputBg/50 rounded-lg border border-gray-600/30 hover:border-goldMain/50 transition shrink-0">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs font-bold text-white">U1</div>
+                                        <div class="flex flex-col gap-0.5">
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-gray-200 leading-none">User 1</h4>
+                                                <span class="bg-[#383838] text-goldMain text-[9px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest leading-none">MENU 3</span>
+                                            </div>
+                                            <div class="flex gap-0.5 mt-0.5">
+                                                <i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-textMuted">5m ago</span>
+                                </div>
+                                <p class="text-sm text-gray-300 leading-snug">"Pedesnya pas, porsinya juga ngenyangin! Mantap."</p>
+                            </div>
+
+                            <div class="p-3 bg-inputBg/50 rounded-lg border border-red-500/40 hover:border-red-500/70 transition shrink-0">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs font-bold text-white">U2</div>
+                                        <div class="flex flex-col gap-0.5">
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-gray-200 leading-none">User 2</h4>
+                                                <span class="bg-[#383838] text-goldMain text-[9px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest leading-none">MENU 2</span>
+                                            </div>
+                                            <div class="flex gap-0.5 mt-0.5">
+                                                <i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-gray-600 text-[10px]"></i><i class="ph-fill ph-star text-gray-600 text-[10px]"></i><i class="ph-fill ph-star text-gray-600 text-[10px]"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-textMuted">12m ago</span>
+                                </div>
+                                <p class="text-sm text-gray-300 leading-snug">"Nasi gorengnya hari ini keasinan banget!"</p>
+                            </div>
+
+                            <div class="p-3 bg-inputBg/50 rounded-lg border border-gray-600/30 hover:border-gray-400/50 transition shrink-0">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs font-bold text-white">U3</div>
+                                        <div class="flex flex-col gap-0.5">
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-gray-200 leading-none">User 3</h4>
+                                                <span class="bg-[#383838] text-goldMain text-[9px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest leading-none">MENU 5</span>
+                                            </div>
+                                            <div class="flex gap-0.5 mt-0.5">
+                                                <i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-goldMain text-[10px]"></i><i class="ph-fill ph-star text-gray-600 text-[10px]"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-textMuted">1h ago</span>
+                                </div>
+                                <p class="text-sm text-gray-300 leading-snug">"Enak dan cepat walaupun antre panjang."</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="bg-cardBg rounded-xl p-4 md:p-5 border border-transparent hover:border-gray-600 transition flex flex-col h-full min-h-[250px] lg:h-[40vh] 2xl:h-auto order-5 lg:order-none lg:col-span-4 lg:col-start-7 lg:row-start-3 2xl:col-span-2 2xl:row-span-1 2xl:col-start-6 2xl:row-start-2">
+                        <div class="flex justify-between items-center mb-3 md:mb-4 border-b border-gray-600 pb-2 md:pb-3 shrink-0">
+                            <span class="font-bold text-white tracking-wide text-sm">BEST SELLER</span>
+                            <span class="text-[10px] md:text-[11px] text-textMuted font-bold tracking-wider">SALES</span>
+                        </div>
+                        
+                        <div class="flex-1 flex flex-col justify-between overflow-hidden 2xl:justify-start 2xl:space-y-3 2xl:overflow-y-auto no-scrollbar min-h-0 pr-1">
+                            
+                            <div class="flex items-center justify-between p-3 bg-inputBg/50 rounded-lg border border-gray-600/30 hover:border-goldMain/50 transition relative shrink-0">
+                                <div class="flex items-center gap-3 md:gap-4 relative">
+                                    <span class="text-goldMain font-extrabold text-base w-4">1</span>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-0.5">
+                                            <span class="font-bold text-gray-200 text-sm 2xl:text-base">MENU 3</span>
+                                            <span class="bg-[#383838] text-textMuted text-[8px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest">FOOD</span>
+                                        </div>
+                                        <span class="text-[10px] 2xl:text-xs text-textMuted">Sisa: <span class="text-white font-bold">15</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="text-green-400 text-[10px] 2xl:text-xs font-bold flex items-center gap-0.5"><i class="ph-bold ph-trend-up"></i> +12%</span>
+                                    <span class="text-goldMain font-extrabold text-sm 2xl:text-base">2.38 M</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-inputBg/50 rounded-lg border border-gray-600/30 hover:border-gray-400/50 transition relative shrink-0">
+                                <div class="flex items-center gap-3 md:gap-4 relative">
+                                    <span class="text-[#C0C0C0] font-extrabold text-base w-4">2</span>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-0.5">
+                                            <span class="font-bold text-gray-200 text-sm 2xl:text-base">MENU 7</span>
+                                            <span class="bg-[#383838] text-textMuted text-[8px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest">DRINK</span>
+                                        </div>
+                                        <span class="text-[10px] 2xl:text-xs text-textMuted">Sisa: <span class="text-red-400 font-bold">4</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="text-green-400 text-[10px] 2xl:text-xs font-bold flex items-center gap-0.5"><i class="ph-bold ph-trend-up"></i> +5%</span>
+                                    <span class="text-[#C0C0C0] font-extrabold text-sm 2xl:text-base">2.13 M</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-inputBg/50 rounded-lg border border-gray-600/30 hover:border-[#CD7F32]/50 transition relative shrink-0">
+                                <div class="flex items-center gap-3 md:gap-4 relative">
+                                    <span class="text-[#998A6D] font-extrabold text-base w-4">3</span>
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-0.5">
+                                            <span class="font-bold text-gray-200 text-sm 2xl:text-base">MENU 5</span>
+                                            <span class="bg-[#383838] text-textMuted text-[8px] px-1.5 py-0.5 rounded uppercase font-bold tracking-widest">FOOD</span>
+                                        </div>
+                                        <span class="text-[10px] 2xl:text-xs text-textMuted">Sisa: <span class="text-white font-bold">42</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="text-red-400 text-[10px] 2xl:text-xs font-bold flex items-center gap-0.5"><i class="ph-bold ph-trend-down"></i> -2%</span>
+                                    <span class="text-[#998A6D] font-extrabold text-sm 2xl:text-base">1.94 M</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

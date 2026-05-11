@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Monitor Antrean - KANTIN.ID</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        appBg: '#2D2D2D', cardBg: '#3F3F3F', inputBg: '#383838',
+                        goldMain: '#B49B65', goldHover: '#9A8352', textMuted: '#A3A3A3',
+                        greenTag: '#6B8E6B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black flex justify-center h-screen overflow-hidden text-white selection:bg-goldMain selection:text-white">
+
+    <div id="app-container" class="w-full h-full bg-appBg relative flex flex-col md:flex-row overflow-hidden">
+
+        <nav class="absolute bottom-0 left-0 w-full h-[80px] bg-appBg flex justify-around items-center px-6 z-40 border-t border-black/20 
+                    md:relative md:w-[10%] md:max-w-[64px] md:h-full md:flex-col md:justify-between md:py-6 md:border-t-0 md:border-r md:bg-[#222222] md:px-0 shrink-0">
+            
+            <div class="hidden md:flex justify-center w-full mb-8 cursor-pointer hover:text-goldMain transition">
+                <i class="ph ph-list text-3xl"></i>
+            </div>
+
+            <div class="flex w-full justify-around md:flex-col md:items-center md:gap-4 md:w-full">
+                <button onclick="navigateTo('menu')" class="nav-btn flex flex-col items-center justify-center w-16 md:w-full md:h-16 relative text-textMuted hover:text-white transition">
+                    <i class="ph-fill ph-fork-knife text-4xl mb-1 mt-1 md:m-0 md:text-3xl"></i>
+                </button>
+                
+                <button class="nav-btn flex flex-col items-center justify-center w-16 relative text-white transition cursor-default md:w-full md:h-16 md:bg-goldMain">
+                    <div class="absolute -top-4 w-12 h-1 bg-goldMain rounded-full md:hidden"></div>
+                    <i class="ph-fill ph-monitor text-4xl mb-1 mt-1 md:m-0 md:text-3xl text-white"></i>
+                </button>
+
+                <button onclick="navigateTo('profile')" class="nav-btn flex flex-col items-center justify-center w-16 relative text-textMuted hover:text-white transition md:hidden">
+                    <i class="ph-fill ph-user text-4xl mb-1 mt-1"></i>
+                </button>
+            </div>
+
+            <div class="hidden md:flex flex-col items-center gap-6 w-full mt-auto">
+                <i class="ph ph-gear text-3xl text-textMuted hover:text-white transition cursor-pointer"></i>
+                <i class="ph-fill ph-bell text-3xl text-textMuted hover:text-white transition cursor-pointer"></i>
+                <div onclick="navigateTo('profile')" class="w-12 h-12 bg-white rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition mt-2">
+                    <i class="ph-fill ph-user text-3xl text-appBg mt-1"></i>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-1 flex flex-col overflow-y-auto lg:overflow-y-hidden no-scrollbar pb-[80px] md:pb-8 relative">
+            
+            <header class="sticky top-0 z-50 bg-appBg px-6 md:px-8 pt-6 md:pt-8 pb-3 md:pb-6 border-b border-cardBg/50 md:border-none shrink-0">
+                <div class="flex justify-between items-center md:hidden">
+                    <button class="hover:text-goldMain transition"><i class="ph-fill ph-bell text-2xl"></i></button>
+                    <div class="text-2xl font-extrabold tracking-tight"><span>KANTIN.</span><span class="text-goldMain">ID</span></div>
+                    <button class="hover:text-goldMain transition"><i class="ph-fill ph-user-circle text-3xl"></i></button>
+                </div>
+                <div class="hidden md:block">
+                    <div class="text-4xl font-extrabold tracking-tight"><span>KANTIN.</span><span class="text-goldMain">ID</span></div>
+                </div>
+            </header>
+
+            <div class="px-6 md:px-8 flex-1 flex flex-col pt-2 md:pt-0 lg:min-h-0 lg:overflow-hidden">
+                
+                <div class="absolute top-0 left-6 text-xs text-textMuted z-30 opacity-50 md:hidden">Monitor</div>
+
+                <div class="flex justify-between items-end mb-3 shrink-0">
+                    <h3 class="hidden md:block font-bold text-textMuted tracking-wide text-sm">TODAY'S PROMO</h3>
+                </div>
+                
+                <div class="overflow-hidden mb-3 md:mt-0 shrink-0 relative rounded-xl group cursor-pointer">
+                    <div class="animate-scroll-promo gap-4 md:gap-4 pb-1">
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads1.webp" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads2.webp" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads3.jpg" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads4.jpg" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads5.avif" class="w-full h-full object-cover opacity-70"></div>
+                        
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads1.webp" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads2.webp" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads3.jpg" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads4.jpg" class="w-full h-full object-cover opacity-70"></div>
+                        <div class="w-[80vw] md:w-[280px] lg:w-[320px] shrink-0 aspect-[16/9] lg:aspect-[2.25/1] max-h-[150px] md:max-h-[180px] lg:max-h-[200px] bg-cardBg rounded-xl overflow-hidden relative border border-transparent group-hover:border-gray-500 transition-all duration-300"><img src="../assets/ads5.avif" class="w-full h-full object-cover opacity-70"></div>
+                    </div>
+                </div>
+
+                <div class="w-full bg-cardBg border border-gray-600/30 rounded-xl py-2.5 px-4 md:px-5 mb-6 flex items-center overflow-hidden shrink-0 shadow-sm relative hidden md:flex">
+                    <div class="text-goldMain font-bold text-[10px] md:text-xs tracking-widest uppercase shrink-0 mr-4 flex items-center gap-2 border-r border-gray-600/50 pr-4 z-10 bg-cardBg">
+                        <i class="ph-fill ph-fire text-lg animate-pulse"></i> TRENDING
+                    </div>
+                    <div class="flex-1 overflow-hidden relative">
+                        <div class="animate-ticker whitespace-nowrap text-xs md:text-sm font-medium text-gray-300 flex gap-8 md:gap-12 w-full cursor-default">
+                            <span><span class="text-goldMain font-extrabold">#1</span> MENU 3 (32k) <span class="text-textMuted font-normal text-[10px] ml-1">🔥 Sisa 3</span></span>
+                            <span><span class="text-[#B5A586] font-extrabold">#2</span> MENU 7 (23k)</span>
+                            <span><span class="text-gray-400 font-extrabold">#3</span> FOOD 5 (25k)</span>
+                            <span><span class="text-gray-400 font-extrabold">#4</span> FOOD 1 (21k)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 md:gap-6 pb-6 items-stretch flex-1 lg:min-h-0 lg:overflow-hidden">
+                    
+                    <div class="bg-cardBg rounded-xl p-5 md:p-6 border border-transparent hover:border-gray-600 transition flex flex-col h-full relative lg:min-h-0 lg:col-span-2">
+                        
+                        <div class="flex justify-between items-center mb-6 border-b border-gray-600 pb-4 shrink-0">
+                            <h3 class="font-bold text-white tracking-wide text-base lg:text-lg uppercase">YOUR ORDER</h3>
+                            <span class="bg-[#59597D] text-white text-[10px] font-bold py-1 w-16 inline-flex justify-center items-center rounded-md tracking-wider uppercase shadow-sm">COOKING</span>
+                        </div>
+                            
+                        <div class="flex justify-between items-start mb-6 shrink-0">
+                            <div>
+                                <h2 class="text-3xl font-extrabold tracking-tight text-white">#1234</h2>
+                                <p class="text-sm font-medium text-white mt-1">User 1</p>
+                                <p class="text-[10px] text-textMuted mt-0.5"><i class="ph ph-clock mr-1"></i>Ordered at 12:40</p>
+                            </div>
+                            <div class="text-right pt-1">
+                                <span class="text-[9px] text-textMuted uppercase tracking-widest font-bold block mb-1">Estimated</span>
+                                <span class="text-white font-black text-4xl leading-none">12<span class="text-sm text-textMuted font-medium ml-1">min</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="hidden md:flex flex-col space-y-4 overflow-y-auto no-scrollbar pb-6 flex-1">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg bg-cardBg border border-gray-600/30 overflow-hidden shrink-0"><img src="../assets/food2.jpg" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition"></div>
+                                    <div><p class="font-bold tracking-wide">FOOD 2</p><p class="text-[11px] text-textMuted">16k x 2</p></div>
+                                </div>
+                                <span class="font-bold text-lg">32<span class="text-xs font-normal">k</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-lg bg-cardBg border border-gray-600/30 overflow-hidden shrink-0"><img src="../assets/food5.jpg" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition"></div>
+                                    <div><p class="font-bold tracking-wide">FOOD 5</p><p class="text-[11px] text-textMuted">25k x 1</p></div>
+                                </div>
+                                <span class="font-bold text-lg">25<span class="text-xs font-normal">k</span></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-2 md:mt-auto pt-2 md:pt-6 border-t-0 md:border-t border-gray-600 shrink-0">
+                            <div class="relative flex justify-between items-center mb-6 md:mb-8 px-2 md:px-4">
+                                <div class="absolute left-0 top-1/2 w-full h-[2px] bg-gray-600 -z-10 -translate-y-1/2"></div>
+                                <div class="absolute left-0 top-1/2 w-1/2 h-[2px] bg-goldMain -z-10 -translate-y-1/2"></div>
+                                
+                                <div class="flex flex-col items-center gap-1 bg-cardBg px-2">
+                                    <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-goldMain text-black flex items-center justify-center shadow-[0_0_10px_rgba(180,155,101,0.5)]"><i class="ph-bold ph-check text-xs md:text-sm"></i></div>
+                                    <span class="text-[9px] md:text-[10px] text-white font-bold mt-1">Ordered</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 bg-cardBg px-2">
+                                    <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-cardBg border-2 border-goldMain text-goldMain flex items-center justify-center animate-pulse"><i class="ph-fill ph-fire text-xs md:text-sm"></i></div>
+                                    <span class="text-[9px] md:text-[10px] text-goldMain font-bold mt-1">Cooking</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1 bg-cardBg px-2">
+                                    <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-cardBg border-2 border-gray-500 text-gray-400 flex items-center justify-center"><i class="ph-fill ph-bell-ringing text-xs md:text-sm"></i></div>
+                                    <span class="text-[9px] md:text-[10px] text-gray-400 font-medium mt-1">Ready</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-4">
+                                <button class="flex-1 bg-[#A18A53] text-white font-bold py-3 md:py-3.5 rounded-xl hover:bg-goldHover transition flex items-center justify-center gap-2 md:gap-3 shadow text-[10px] md:text-xs tracking-wide">
+                                    <i class="ph ph-receipt text-lg md:text-xl"></i> <span class="hidden md:inline">VIEW</span> RECEIPT
+                                </button>
+                                <div class="flex flex-col items-end px-2">
+                                    <span class="text-[8px] md:text-[9px] text-textMuted uppercase tracking-widest mb-0.5">Total Pay</span>
+                                    <span class="text-xl md:text-2xl font-extrabold text-white">57<span class="text-xs md:text-sm font-normal text-textMuted">k</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="flex flex-col gap-4 md:gap-6 h-full lg:min-h-0 lg:col-span-3">
+
+                        <div class="bg-cardBg rounded-xl p-5 md:p-6 border border-transparent hover:border-gray-600 transition flex-1 flex flex-col overflow-hidden lg:min-h-0">
+                            
+                            <div class="flex justify-between items-center mb-4 md:mb-5 shrink-0">
+                                <h3 class="font-bold text-white tracking-wide text-base lg:text-lg uppercase"><span class="md:hidden">PUBLIC ORDER</span><span class="hidden md:inline">ORDER LIST</span></h3>
+                                <span class="text-[10px] text-greenTag font-bold animate-pulse flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-greenTag"></div> LIVE</span>
+                            </div>
+                            
+                            <div class="flex-1 flex flex-col relative min-h-0">
+                                
+                                <div class="flex-1 overflow-y-auto overflow-x-auto no-scrollbar pb-2">
+                                    <table class="w-full text-xs text-left whitespace-nowrap border-collapse min-w-[320px]">
+                                        
+                                        <thead class="sticky top-0 z-20 bg-cardBg shadow-sm">
+                                            <tr class="text-textMuted uppercase text-[10px] lg:text-xs border-b border-gray-600/50">
+                                                <th class="font-medium pb-3 pt-2 tracking-wide pl-4">Order ID</th>
+                                                <th class="font-medium pb-3 pt-2 tracking-wide text-center">Estimate</th>
+                                                <th class="font-medium pb-3 pt-2 tracking-wide text-center">Time</th>
+                                                <th class="font-medium pb-3 pt-2 tracking-wide text-right pr-4">
+                                                    <div class="inline-block w-20 lg:w-24 text-center">Status</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        
+                                        <tbody>
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4">
+                                                    <div class="flex items-center gap-2 font-extrabold text-white text-xs md:text-sm">
+                                                        #1234 <span class="text-[8px] bg-goldMain text-black px-1.5 py-0.5 rounded-sm font-bold tracking-wider leading-none">YOU</span>
+                                                    </div>
+                                                </td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">12 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:40</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#4A4A68] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        COOK
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1235</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">3 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:34</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-greenTag text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        READY
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1236</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">0 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:35</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#5A5A5A] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        SERVED
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1237</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">10 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:38</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#4A4A68] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        COOK
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1238</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">15 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:40</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#735A33] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        PENDING
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="border-b border-gray-700/50">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1239</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">5 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:42</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#4A4A68] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        COOK
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                            <tr class="">
+                                                <td class="py-2.5 lg:py-3.5 pl-4 font-extrabold text-white text-xs md:text-sm">#1240</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center text-gray-300 text-xs md:text-sm">18 min</td>
+                                                <td class="py-2.5 lg:py-3.5 text-center font-medium text-xs md:text-sm">12:45</td>
+                                                <td class="py-2.5 lg:py-3.5 text-right pr-4">
+                                                    <span class="bg-[#735A33] text-white text-[10px] lg:text-xs font-bold py-1.5 w-20 lg:w-24 inline-flex justify-center items-center rounded-md shadow-sm">
+                                                        PENDING
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="bg-cardBg border-t border-gray-600/50 pt-3 lg:pt-4 pb-3 lg:pb-5 mt-auto flex justify-between items-center px-4 shrink-0 z-10">
+                                    <button class="text-[10px] lg:text-xs font-medium text-textMuted hover:text-white transition flex items-center gap-1">
+                                        Lihat Semua <i class="ph-bold ph-caret-right mt-0.5"></i>
+                                    </button>
+                                    
+                                    <div class="flex items-center gap-4 md:gap-6">
+                                        <div class="flex items-center gap-1.5"><span class="text-[9px] lg:text-[10px] text-textMuted uppercase tracking-widest">Total Queue:</span><span class="font-bold text-sm lg:text-base text-white">24</span></div>
+                                        <div class="w-px h-4 bg-gray-600/50"></div>
+                                        <div class="flex items-center gap-1.5"><span class="text-[9px] lg:text-[10px] text-textMuted uppercase tracking-widest">Avg Wait:</span><span class="font-bold text-sm lg:text-base text-white">15m</span></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

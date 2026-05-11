@@ -1,0 +1,35 @@
+/* Menyembunyikan scrollbar bawaan untuk UI yang lebih bersih */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+/* Animasi Ticker Best Seller */
+@keyframes ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+.animate-ticker {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    will-change: transform;
+}
+/* Pause animasi saat user menyorot (hover) teksnya */
+.animate-ticker:hover {
+    animation-play-state: paused;
+}
+/* Animasi Scroll Promo (Infinite) */
+@keyframes scroll-promo {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Bergeser 50% karena konten akan kita duplikasi 2x di HTML */
+}
+.animate-scroll-promo {
+    display: flex;
+    width: max-content;
+    animation: scroll-promo 40s linear infinite; /* DURASI DIPERLAMBAT KE 40s */
+}
+.animate-scroll-promo:hover {
+    animation-play-state: paused;
+}
